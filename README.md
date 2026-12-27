@@ -6,6 +6,7 @@ A one-page donation site. It reads the total cost and the donations from a Googl
 | --- | --- |
 | `public/index.html` | The page. Only `public/` goes online. |
 | `sheet-script.gs` | A copy of the Google Apps Script that shares the totals with the page. |
+| `src/worker.js` | Runs on Cloudflare. Every 5 minutes it saves the latest figures, and it puts them in the page so that it opens without waiting for Google. |
 | `wrangler.jsonc` | Cloudflare settings. |
 
 ## Setup
