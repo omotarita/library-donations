@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Books on Wheels | Fill our piggy bank</title>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'BOW Type';font-display:swap;src:local('TrueTypewriter'),local('True Typewriter'),url('TrueTypewriter.ttf') format('truetype')}
+:root{--f:'BOW Type','Special Elite',monospace;--ink:#3A1A10;--red-ink:hsl(4 45% 28%)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;background:hsl(4 80% 96%);color:var(--red-ink);font-family:var(--f);overflow-x:hidden}
+.blobs{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.blobs i{position:absolute;border-radius:50%;background:hsl(4 85% 90%);opacity:.6}
+.blobs i:first-child{width:46vmax;height:46vmax;left:-14vmax;top:-18vmax}
+.blobs i:last-child{width:38vmax;height:38vmax;right:-12vmax;bottom:-14vmax}
+main{position:relative;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,3vh,32px);padding:max(16px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));text-align:center}
+h1{margin:0;font-weight:400;font-size:clamp(24px,5vmin,40px);line-height:1.25}
+h1 span{display:block;font-size:.6em;margin-top:6px}
+#pig{display:block;width:min(100%,820px,100vh);width:min(100%,820px,83dvh);height:auto;font-family:var(--f)}
+button{font-family:var(--f);cursor:pointer;color:hsl(4 50% 24%);border:0;border-radius:999px;touch-action:manipulation}
+.pill{font-size:clamp(18px,2.6vmin,22px);padding:14px 48px;min-height:52px;background:hsl(4 80% 86%);transition:transform .35s cubic-bezier(.34,1.7,.64,1)}
+.pill:hover{transform:scale(1.05)}.pill:active{transform:scale(.94)}
+button:focus-visible{outline:4px solid hsl(4 70% 60%);outline-offset:3px}
+dialog{font-family:var(--f);color:var(--red-ink);background:#FFFCFA;border:0;border-radius:32px;padding:24px;width:min(420px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;text-align:center}
+dialog::backdrop{background:rgba(58,26,16,.35)}
+dialog[open]{display:flex;flex-direction:column;align-items:center;gap:28px}
+dialog>form:first-child{display:contents}
+dialog{padding:64px 28px 36px}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;padding:0;background:transparent;font-size:28px;line-height:1}
+dialog p,dialog form{margin:0;overflow-wrap:anywhere}
+.acct{display:flex;flex-direction:column;gap:10px;width:100%;background:hsl(4 80% 96%);border-radius:24px;padding:24px 16px}
+#num{font-size:clamp(24px,8vw,32px);color:var(--ink)}
+.thanks{font-size:15px;line-height:1.7;max-width:32ch}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+</style>
+</head>
+<body>
+<div class="blobs" aria-hidden="true"><i></i><i></i></div>
+<main>
+<h1>Books on Wheels<span>Donations</span></h1>
+<svg id="pig" viewBox="0 20 420 290" role="img" aria-label="Piggy bank being coloured in as donations arrive">
+<defs>
+<clipPath id="cp"><path id="pg" d="M200 64C232 64 255 69 273 80C281 56 303 38 318 44C333 52 331 80 322 100C335 112 343 126 348 141C368 138 388 150 388 176C388 202 369 214 347 209C338 230 324 246 305 257L302 275Q300 294 280 294L270 294Q253 294 251 276Q203 286 153 274L151 278Q148 294 131 294L120 294Q102 294 100 275L98 254C65 234 46 205 46 171C46 108 115 64 200 64Z"/></clipPath>
+<filter id="cr" filterUnits="userSpaceOnUse" x="0" y="0" width="420" height="320">
+<feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="4" result="n"/>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" result="w"/>
+<feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -5 3.7" result="g"/>
+<feComposite in="w" in2="g" operator="in"/>
+</filter>
+</defs>
+<use href="#pg" stroke-width="22" stroke-linejoin="round" style="stroke:hsl(4 80% 90%);fill:#FFFCFA"/>
+<g clip-path="url(#cp)"><g id="sc" filter="url(#cr)" fill="none" stroke-linecap="round" stroke-linejoin="round"></g></g>
+<g fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" style="stroke:hsl(4 68% 66%)">
+<use href="#pg"/>
+<path d="M273 80C268 103 280 120 298 119C312 117 320 109 322 100"/>
+<path d="M45 168C24 174 12 154 25 144C38 136 48 154 34 160C24 164 14 157 12 148"/>
+<path d="M172 86Q200 81 228 86"/>
+<path d="M340 195q9 5 18-3" stroke-width="5"/>
+</g>
+<g style="fill:#3A1A10"><circle cx="313" cy="146" r="6"/><ellipse cx="371" cy="166" rx="3.5" ry="5"/><ellipse cx="371" cy="184" rx="3.5" ry="5"/></g>
+<g text-anchor="middle" stroke-width="10" stroke-linejoin="round" paint-order="stroke" style="fill:#3A1A10;stroke:#FFFCFA"><text id="amt" x="194" y="173" font-size="46">...</text><text id="sub" x="194" y="201" font-size="17">still to raise</text></g>
+</svg>
+<button class="pill" id="open" type="button">donate</button>
+<p class="sr" id="live" aria-live="polite"></p>
+</main>
+
+<dialog id="dlg" aria-label="Bank transfer details">
+<form method="dialog"><button class="x" aria-label="Close">&times;</button></form>
+<div class="acct">
+<p id="bank"></p>
+<p id="num"></p>
+<p id="name"></p>
+</div>
+<p class="thanks">We'll update the totals once we receive your transfer<br><br>Thank you for donating to our initiative!</p>
+</dialog>
+
+<script>
+/* ===== FILL THESE IN ===== */
+const CONFIG = {
+  SCRIPT_URL: '',   // Google Apps Script web app URL. Empty = demo mode
+  BANK: 'Moniepoint MFB',
+  ACCOUNT_NAME: 'Daula Yasmin Tukur',
+  ACCOUNT_NUMBER: '9033288764'
+};
+/* ========================= */
+const $ = id => document.getElementById(id);
+const DEMO = !CONFIG.SCRIPT_URL;
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const COLOURS = ['#E23A2E', '#F4B820', '#4E9E3A', '#2F6FC1'];
+const shape = new Path2D($('pg').getAttribute('d')), ctx = document.createElement('canvas').getContext('2d');
+const rows = []; let area = 0;
+for (let y = 298; y >= 36; y -= 2) { for (let x = 40; x < 394; x += 4) if (ctx.isPointInPath(shape, x, y)) area++; rows.push([y, area]); }
+
+let goal = 0, raised = 0, drawn = 0, n = 0, queue = [], busy = false;
+const level = v => (rows.find(r => r[1] >= area * v / goal) || rows[rows.length - 1])[0];
+const rnd = (a, b) => a + Math.random() * (b - a), j = v => rnd(-v, v);
+const money = v => '₦' + Math.ceil(v).toLocaleString('en-GB');
+
+function scribble(lo, hi, ltr) {
+  let x = ltr ? 32 : 398, p = `M${x} ${lo}`, cur = [x, lo], flat = Math.random() < .5;
+  const to = (nx, ny) => { p += `Q${(cur[0] + nx) / 2 + j(12)} ${(cur[1] + ny) / 2 + j(9)} ${nx} ${ny}`; cur = [nx, ny]; };
+  const dir = ltr ? 1 : -1;
+  while (ltr ? x < 395 : x > 35) {
+    const w = rnd(55, 105), end = x + dir * w, tilt = j(9);
+    if (flat) {
+      const k = Math.max(3, Math.ceil((lo - hi) / 5));
+      for (let i = 0; i <= k; i++) to((i % 2 ? end : x) + j(16), lo + (hi - lo) * i / k + j(5) + (i % 2 ? tilt : -tilt));
+    } else {
+      let up = true;
+      for (let px = x; ltr ? px < end : px > end; px += dir * rnd(5, 10)) { to(px + (up ? tilt : -tilt) + j(5), up ? hi - rnd(-3, 8) : lo + rnd(-3, 8)); up = !up; }
+    }
+    x = end - dir * rnd(6, 18); flat = Math.random() < .75 ? !flat : flat;
+  }
+  return p;
+}
+
+/* one crayon at a time */
+function next() {
+  if (busy || !queue.length) return;
+  busy = true;
+  const q = queue.shift(), e = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  e.setAttribute('d', scribble(q.lo, q.hi, n % 2 === 0));
+  e.setAttribute('stroke', COLOURS[n++ % 4]); e.setAttribute('stroke-width', 7.5); e.setAttribute('opacity', .88);
+  $('sc').appendChild(e);
+  const done = () => { if (!e.isConnected) return; busy = false; next(); };
+  if (still || !e.animate) return done();
+  const l = e.getTotalLength(); e.style.strokeDasharray = `${l} ${l}`;
+  const speed = queue.length > 2 ? .35 : 1;
+  e.animate([{ strokeDashoffset: l }, { strokeDashoffset: 0 }],
+    { duration: Math.min(3200, Math.max(700, l * .9)) * speed, easing: 'cubic-bezier(.35,.1,.65,.9)', fill: 'backwards' }).onfinish = done;
+}
+
+function colourTo(total) {
+  const to = Math.min(total, goal);
+  if (to <= drawn) return;
+  const lo = level(drawn) + 2;
+  const hi = to >= goal ? 36 : Math.min(level(to), lo - 8);
+  drawn = to; queue.push({ lo, hi }); next();
+}
+
+function label() {
+  const left = Math.max(0, goal - raised);
+  $('amt').textContent = left ? money(left) : 'thank you!';
+  $('sub').textContent = left ? 'still to raise' : 'all costs covered';
+  $('live').textContent = left ? money(left) + ' still to raise' : 'All costs covered, thank you';
+}
+
+function apply(data) {
+  const firstLoad = !goal, redraw = data.goal !== goal; // redraw: first load, or the costs or rate changed
+  if (redraw && !firstLoad) { $('sc').textContent = ''; drawn = 0; n = 0; queue = []; busy = false; }
+  goal = data.goal;
+  const gifts = data.donations || [];
+  raised = gifts.reduce((s, v) => s + v, 0);
+  // group old gifts so that there are never more than about a dozen patches to draw
+  let sum = 0; const step = goal / 12;
+  gifts.forEach((v, i) => { sum += v; if (!redraw || sum - drawn >= step || i === gifts.length - 1) colourTo(sum); });
+  label();
+}
+
+async function refresh() {
+  if (DEMO) { if (!goal) apply({ goal: 183.81 / 0.00056, donations: [] }); return; }
+  try {
+    const d = await (await fetch(CONFIG.SCRIPT_URL, { cache: 'no-store' })).json();
+    if (!d.goal) throw new Error('no goal');
+    apply(d);
+  } catch (err) {
+    if (!goal) { $('amt').textContent = 'oh no'; $('sub').textContent = 'please refresh'; }
+  }
+}
+
+/* ---- bank transfer details ---- */
+$('bank').textContent = CONFIG.BANK;
+$('num').textContent = CONFIG.ACCOUNT_NUMBER;
+$('name').textContent = CONFIG.ACCOUNT_NAME;
+$('open').onclick = () => $('dlg').showModal();
+$('dlg').addEventListener('click', e => { if (e.target === $('dlg')) $('dlg').close(); });
+addEventListener('pageshow', e => { if (e.persisted) refresh(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !DEMO) refresh(); });
+
+refresh();
+setInterval(() => { if (!DEMO && !document.hidden) refresh(); }, 60000);
+</script>
+</body>
+</html>

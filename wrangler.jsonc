@@ -1,0 +1,6 @@
+{
+  // Static page only: everything in public/ goes online, nothing else does.
+  "name": "library-donations",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public" }
+}
