@@ -22,7 +22,8 @@ export default {
     if (new URL(request.url).pathname !== '/' || !['GET', 'HEAD'].includes(request.method)) return env.ASSETS.fetch(request);
     const [res, figures] = await Promise.all([page(env), env.FIGURES.get(KEY).catch(() => null)]);
     if (!figures) ctx.waitUntil(copyFigures(env).catch(e => console.error(e))); // very first visit after setup
-    const html = await res.text();
+    // link previews need full addresses, whichever domain the site is on
+    const html = (await res.text()).replace(/(<meta property="og:(?:url|image)" content=")\//g, `$1${new URL(request.url).origin}/`);
     const headers = new Headers(res.headers);
     headers.delete('etag'); // the figures change even when the file does not
     headers.set('cache-control', 'no-cache');
