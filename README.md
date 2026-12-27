@@ -13,7 +13,7 @@ A one-page donation site. It reads the total cost and the donations from a Googl
 1. In the sheet, use Data > Named ranges to name the total cost cell (G19) `TotalCost` and the pounds-per-naira rate cell (C3) `NgnRate`.
 2. In Extensions > Apps Script, paste in `sheet-script.gs`. Run `setup` once and allow access.
 3. Choose Deploy > New deployment > Web app. Execute as: **Me**. Who has access: **Anyone**.
-4. Put the web app URL into `SCRIPT_URL` in `public/index.html`. **Until then the page shows a fixed example total.**
+4. Put the web app URL into `SCRIPT_URL` in `public/index.html` (already done for the current sheet). If it is ever empty, the page shows a fixed example total.
 5. In Cloudflare, go to Workers & Pages, create an application from this repository and name it `library-donations`. Leave the build command empty and use `npx wrangler deploy` as the deploy command. Each push to `main` then updates the site.
 
 If you change the script, paste it into Apps Script again, then edit the existing deployment and pick a new version. The URL stays the same.
