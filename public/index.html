@@ -43,14 +43,18 @@ dialog{padding:64px 28px 36px}
 .x{position:absolute;top:12px;right:12px;width:44px;height:44px;padding:0;background:transparent;font-size:28px;line-height:1}
 dialog p,dialog form{margin:0;overflow-wrap:anywhere}
 .acct{display:flex;flex-direction:column;gap:10px;width:100%;background:hsl(4 80% 96%);border-radius:24px;padding:24px 16px}
-#num{font-size:clamp(24px,8vw,32px);color:var(--ink)}
 .thanks{font-size:15px;line-height:1.7;max-width:32ch}
+.about{position:absolute;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));min-height:44px;padding:8px 20px;font-size:16px;background:hsl(4 80% 86%)}
+.big{font-size:clamp(24px,8vw,32px);color:var(--ink)}
+.story{font-size:17px;line-height:1.7;max-width:30ch}
+.logo{width:150px;height:auto;mix-blend-mode:multiply}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 </style>
 </head>
 <body>
 <div class="blobs" aria-hidden="true"><i></i><i></i></div>
 <main>
+<button class="about" id="aboutBtn" type="button">about us</button>
 <h1>Books on Wheels<span>Donations</span></h1>
 <svg id="pig" viewBox="0 20 420 290" role="img" aria-label="Piggy bank being coloured in as donations arrive">
 <defs>
@@ -82,10 +86,16 @@ dialog p,dialog form{margin:0;overflow-wrap:anywhere}
 <form method="dialog"><button class="x" aria-label="Close">&times;</button></form>
 <div class="acct">
 <p id="bank"></p>
-<p id="num"></p>
+<p class="big" id="num"></p>
 <p id="name"></p>
 </div>
 <p class="thanks">We'll update the totals once we receive your transfer<br><br>Thank you for donating to our initiative!</p>
+</dialog>
+
+<dialog id="about" aria-label="About us">
+<form method="dialog"><button class="x" aria-label="Close">&times;</button></form>
+<img class="logo" src="/logo.png" width="254" height="250" alt="Books on Wheels">
+<p class="story">We're a mobile library bringing books to children in Nigerian communities where access to books is uneven.<br><br>With local partners, we help children engage with books, share stories and find joy in reading.</p>
 </dialog>
 
 <script>
@@ -190,7 +200,8 @@ $('bank').textContent = CONFIG.BANK;
 $('num').textContent = CONFIG.ACCOUNT_NUMBER;
 $('name').textContent = CONFIG.ACCOUNT_NAME;
 $('open').onclick = () => $('dlg').showModal();
-$('dlg').addEventListener('click', e => { if (e.target === $('dlg')) $('dlg').close(); });
+$('aboutBtn').onclick = () => $('about').showModal();
+for (const d of [$('dlg'), $('about')]) d.addEventListener('click', e => { if (e.target === d) d.close(); });
 addEventListener('pageshow', e => { if (e.persisted) refresh(); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && !DEMO) refresh(); });
 

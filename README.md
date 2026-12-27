@@ -21,7 +21,8 @@ If you change the script, paste it into Apps Script again, then edit the existin
 
 ## Updating the sheet (people and AI agents)
 
-- **Donations:** add one row per gift to the Donations tab: date, then the amount in naira as a plain number (`5000`, not `₦5,000`).
+- **Donations:** add one row per gift to the Donations tab: the date, then the amount as a plain number (`5000`, not `₦5,000`) under either `Amount NGN` or `Amount GBP`, never both. Pounds are converted at the rate in `NgnRate`.
+- Do not rename the `Amount GBP` heading. Running `setup` adds it if it is missing.
 - **Costs:** insert new rows inside the range the total adds up, then check that the total includes them.
 - Do not overwrite the total or rate cells, or rename the Donations tab.
 - Agree who records each donation, so that none is counted twice.
