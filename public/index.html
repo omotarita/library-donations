@@ -124,19 +124,19 @@ function next() {
   e.setAttribute('stroke', COLOURS[n++ % 4]); e.setAttribute('stroke-width', 7.5); e.setAttribute('opacity', .88);
   $('sc').appendChild(e);
   const done = () => { if (!e.isConnected) return; busy = false; next(); };
-  if (still || !e.animate) return done();
+  if (q.now || still || !e.animate) return done();
   const l = e.getTotalLength(); e.style.strokeDasharray = `${l} ${l}`;
   const speed = queue.length > 2 ? .35 : 1;
   e.animate([{ strokeDashoffset: l }, { strokeDashoffset: 0 }],
     { duration: Math.min(3200, Math.max(700, l * .9)) * speed, easing: 'cubic-bezier(.35,.1,.65,.9)', fill: 'backwards' }).onfinish = done;
 }
 
-function colourTo(total) {
+function colourTo(total, now) {
   const to = Math.min(total, goal);
   if (to <= drawn) return;
   const lo = level(drawn) + 2;
   const hi = to >= goal ? 36 : Math.min(level(to), lo - 8);
-  drawn = to; queue.push({ lo, hi }); next();
+  drawn = to; queue.push({ lo, hi, now }); next();
 }
 
 function label() {
@@ -147,14 +147,15 @@ function label() {
 }
 
 function apply(data) {
-  const firstLoad = !goal, redraw = data.goal !== goal; // redraw: first load, or the costs or rate changed
-  if (redraw && !firstLoad) { $('sc').textContent = ''; drawn = 0; n = 0; queue = []; busy = false; }
-  goal = data.goal;
   const gifts = data.donations || [];
   raised = gifts.reduce((s, v) => s + v, 0);
+  // redraw (already coloured, no animation): first load, the costs or rate changed, or a gift was corrected down
+  const redraw = data.goal !== goal || raised < drawn;
+  if (redraw) { $('sc').textContent = ''; drawn = 0; n = 0; queue = []; busy = false; }
+  goal = data.goal;
   // group old gifts so that there are never more than about a dozen patches to draw
   let sum = 0; const step = goal / 12;
-  gifts.forEach((v, i) => { sum += v; if (!redraw || sum - drawn >= step || i === gifts.length - 1) colourTo(sum); });
+  gifts.forEach((v, i) => { sum += v; if (!redraw || sum - drawn >= step || i === gifts.length - 1) colourTo(sum, redraw); });
   label();
 }
 
@@ -164,6 +165,7 @@ async function refresh() {
     const d = await (await fetch(CONFIG.SCRIPT_URL, { cache: 'no-store' })).json();
     if (!d.goal) throw new Error('no goal');
     apply(d);
+    try { localStorage.setItem('bow', JSON.stringify(d)); } catch (e) {}
   } catch (err) {
     if (!goal) { $('amt').textContent = 'oh no'; $('sub').textContent = 'please refresh'; }
   }
@@ -178,6 +180,8 @@ $('dlg').addEventListener('click', e => { if (e.target === $('dlg')) $('dlg').cl
 addEventListener('pageshow', e => { if (e.persisted) refresh(); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && !DEMO) refresh(); });
 
+// open with the last figures this visitor saw, then check the sheet
+if (!DEMO) try { const d = JSON.parse(localStorage.getItem('bow')); if (d && d.goal) apply(d); } catch (e) {}
 refresh();
 setInterval(() => { if (!DEMO && !document.hidden) refresh(); }, 60000);
 </script>
